@@ -4,5 +4,4 @@
 honggfuzz
 lexopt
 libfuzzer
-rustversion
 smallvec

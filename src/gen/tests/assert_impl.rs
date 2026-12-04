@@ -4,138 +4,110 @@
 // It is not intended for manual editing.
 
 #![cfg_attr(rustfmt, rustfmt::skip)]
-test_helper::assert_value!(
+#[allow(unused_imports)]
+use test_helper::{
+    assert_value, marker::{NotRefUnwindSafe, NotSend, NotSync, NotUnpin, NotUnwindSafe},
+};
+assert_value!(
     crate ::error::Error : Send & Sync & Unpin & ! UnwindSafe & ! RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::Dockerfile < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::Stage < '_, '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::ParserDirectives < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::ParserDirective < () > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::ParserDirective < test_helper::marker::NotSend > : ! Send & Sync
-);
-test_helper::assert_value!(
-    crate ::ParserDirective < test_helper::marker::NotSync > : ! Sync & Send
-);
-test_helper::assert_value!(
-    crate ::ParserDirective < test_helper::marker::NotUnpin > : ! Unpin
-);
-test_helper::assert_value!(
-    crate ::ParserDirective < test_helper::marker::NotUnwindSafe > : ! UnwindSafe
-);
-test_helper::assert_value!(
-    crate ::ParserDirective < test_helper::marker::NotRefUnwindSafe > : ! RefUnwindSafe
-);
-test_helper::assert_value!(
+assert_value!(crate ::ParserDirective < NotSend > : ! Send & Sync);
+assert_value!(crate ::ParserDirective < NotSync > : ! Sync & Send);
+assert_value!(crate ::ParserDirective < NotUnpin > : ! Unpin);
+assert_value!(crate ::ParserDirective < NotUnwindSafe > : ! UnwindSafe);
+assert_value!(crate ::ParserDirective < NotRefUnwindSafe > : ! RefUnwindSafe);
+assert_value!(
     crate ::Instruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::AddInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::ArgInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::CmdInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::CopyInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::Source < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
+assert_value!(crate ::Source < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(
     crate ::EntrypointInstruction < '_ > : Send & Sync & Unpin & UnwindSafe &
     RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::EnvInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::ExposeInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::FromInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::HealthcheckInstruction < '_ > : Send & Sync & Unpin & UnwindSafe &
     RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::HealthcheckArguments < '_ > : Send & Sync & Unpin & UnwindSafe &
     RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::LabelInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::MaintainerInstruction < '_ > : Send & Sync & Unpin & UnwindSafe &
     RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::OnbuildInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::RunInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::ShellInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::StopsignalInstruction < '_ > : Send & Sync & Unpin & UnwindSafe &
     RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::UserInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::VolumeInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
+assert_value!(
     crate ::WorkdirInstruction < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::Keyword : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::Flag < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
+assert_value!(crate ::Keyword : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::Flag < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(
     crate ::UnescapedString < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );
-test_helper::assert_value!(
-    crate ::Command < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::HereDoc < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::Spanned < () > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::Spanned < test_helper::marker::NotSend > : ! Send & Sync
-);
-test_helper::assert_value!(
-    crate ::Spanned < test_helper::marker::NotSync > : ! Sync & Send
-);
-test_helper::assert_value!(crate ::Spanned < test_helper::marker::NotUnpin > : ! Unpin);
-test_helper::assert_value!(
-    crate ::Spanned < test_helper::marker::NotUnwindSafe > : ! UnwindSafe
-);
-test_helper::assert_value!(
-    crate ::Spanned < test_helper::marker::NotRefUnwindSafe > : ! RefUnwindSafe
-);
-test_helper::assert_value!(
-    crate ::Span : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
-);
-test_helper::assert_value!(
+assert_value!(crate ::Command < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::HereDoc < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::Spanned < () > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(crate ::Spanned < NotSend > : ! Send & Sync);
+assert_value!(crate ::Spanned < NotSync > : ! Sync & Send);
+assert_value!(crate ::Spanned < NotUnpin > : ! Unpin);
+assert_value!(crate ::Spanned < NotUnwindSafe > : ! UnwindSafe);
+assert_value!(crate ::Spanned < NotRefUnwindSafe > : ! RefUnwindSafe);
+assert_value!(crate ::Span : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe);
+assert_value!(
     crate ::ParseIter < '_ > : Send & Sync & Unpin & UnwindSafe & RefUnwindSafe
 );

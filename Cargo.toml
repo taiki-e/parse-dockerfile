@@ -56,7 +56,7 @@ serde_json = { version = "1", optional = true }
 [dev-dependencies]
 build-context = "0.1"
 fs-err = "3"
-taiki-e-test-helper = { version = "0.1", features = ["cli", "doc", "git"] }
+taiki-e-test-helper = { version = "0.2", features = ["cli", "doc", "git"] }
 
 [lints]
 workspace = true

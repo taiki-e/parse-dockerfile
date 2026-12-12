@@ -1,4 +1,4 @@
-26198 Dockerfile
+27454 Dockerfile
 13337 Dockerfile.windows
 4736 integration/build/testdata/Dockerfile.TestBuildPreserveOwnership
 2891 vendor/github.com/tonistiigi/fsutil/Dockerfile
@@ -6,15 +6,15 @@
 2004 hack/dockerfiles/generate-files.Dockerfile
 1923 Dockerfile.simple
 1566 vendor/github.com/moby/policy-helpers/Dockerfile
+1405 api/Dockerfile
 1251 contrib/busybox/Dockerfile
 1017 vendor/github.com/tonistiigi/go-csvvalue/Dockerfile
-920 api/Dockerfile
+974 hack/dockerfiles/govulncheck.Dockerfile
 918 daemon/libnetwork/cmd/ssd/Dockerfile
 855 vendor/github.com/tonistiigi/go-actions-cache/Dockerfile
 755 vendor/github.com/tonistiigi/dchapes-mode/Dockerfile
 718 cmd/dockerd/winresources/Dockerfile
 717 contrib/syscall-test/Dockerfile
-698 hack/dockerfiles/govulncheck.Dockerfile
 477 integration/build/testdata/Dockerfile.TestBuildMultiStageCopy
 453 man/vendor/github.com/cpuguy83/go-md2man/v2/Dockerfile
 425 vendor/github.com/tonistiigi/go-archvariant/Dockerfile

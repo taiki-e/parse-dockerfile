@@ -27,7 +27,7 @@
           "start": 48,
           "end": 63
         },
-        "value": "GO_VERSION=1.26"
+        "value": "GO_VERSION=1.27"
       }
     },
     {
@@ -43,7 +43,7 @@
           "start": 68,
           "end": 87
         },
-        "value": "ALPINE_VERSION=3.23"
+        "value": "ALPINE_VERSION=3.24"
       }
     },
     {

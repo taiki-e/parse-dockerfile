@@ -27,7 +27,7 @@
           "start": 48,
           "end": 63
         },
-        "value": "GO_VERSION=1.26"
+        "value": "GO_VERSION=1.27"
       }
     },
     {
@@ -43,7 +43,7 @@
           "start": 68,
           "end": 87
         },
-        "value": "ALPINE_VERSION=3.23"
+        "value": "ALPINE_VERSION=3.24"
       }
     },
     {
@@ -57,33 +57,33 @@
       "arguments": {
         "span": {
           "start": 92,
-          "end": 108
+          "end": 109
         },
-        "value": "XX_VERSION=1.9.0"
+        "value": "XX_VERSION=1.10.0"
       }
     },
     {
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 149,
-          "end": 153
+          "start": 150,
+          "end": 154
         }
       },
       "options": [
         {
-          "flag_start": 154,
+          "flag_start": 155,
           "name": {
             "span": {
-              "start": 156,
-              "end": 164
+              "start": 157,
+              "end": 165
             },
             "value": "platform"
           },
           "value": {
             "span": {
-              "start": 165,
-              "end": 179
+              "start": 166,
+              "end": 180
             },
             "value": "$BUILDPLATFORM"
           }
@@ -91,22 +91,22 @@
       ],
       "image": {
         "span": {
-          "start": 180,
-          "end": 207
+          "start": 181,
+          "end": 208
         },
         "value": "tonistiigi/xx:${XX_VERSION}"
       },
       "as_": [
         {
           "span": {
-            "start": 208,
-            "end": 210
+            "start": 209,
+            "end": 211
           }
         },
         {
           "span": {
-            "start": 211,
-            "end": 213
+            "start": 212,
+            "end": 214
           },
           "value": "xx"
         }
@@ -116,24 +116,24 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 215,
-          "end": 219
+          "start": 216,
+          "end": 220
         }
       },
       "options": [
         {
-          "flag_start": 220,
+          "flag_start": 221,
           "name": {
             "span": {
-              "start": 222,
-              "end": 230
+              "start": 223,
+              "end": 231
             },
             "value": "platform"
           },
           "value": {
             "span": {
-              "start": 231,
-              "end": 245
+              "start": 232,
+              "end": 246
             },
             "value": "$BUILDPLATFORM"
           }
@@ -141,22 +141,22 @@
       ],
       "image": {
         "span": {
-          "start": 246,
-          "end": 290
+          "start": 247,
+          "end": 291
         },
         "value": "golang:${GO_VERSION}-alpine${ALPINE_VERSION}"
       },
       "as_": [
         {
           "span": {
-            "start": 291,
-            "end": 293
+            "start": 292,
+            "end": 294
           }
         },
         {
           "span": {
-            "start": 294,
-            "end": 298
+            "start": 295,
+            "end": 299
           },
           "value": "base"
         }
@@ -166,16 +166,16 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 299,
-          "end": 302
+          "start": 300,
+          "end": 303
         }
       },
       "options": [],
       "arguments": {
         "shell": {
           "span": {
-            "start": 303,
-            "end": 319
+            "start": 304,
+            "end": 320
           },
           "value": "apk add git bash"
         }
@@ -186,24 +186,24 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 320,
-          "end": 324
+          "start": 321,
+          "end": 325
         }
       },
       "options": [
         {
-          "flag_start": 325,
+          "flag_start": 326,
           "name": {
             "span": {
-              "start": 327,
-              "end": 331
+              "start": 328,
+              "end": 332
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 332,
-              "end": 334
+              "start": 333,
+              "end": 335
             },
             "value": "xx"
           }
@@ -213,8 +213,8 @@
         {
           "path": {
             "span": {
-              "start": 335,
-              "end": 336
+              "start": 336,
+              "end": 337
             },
             "value": "/"
           }
@@ -222,8 +222,8 @@
       ],
       "dest": {
         "span": {
-          "start": 337,
-          "end": 338
+          "start": 338,
+          "end": 339
         },
         "value": "/"
       }
@@ -232,14 +232,14 @@
       "kind": "WORKDIR",
       "workdir": {
         "span": {
-          "start": 339,
-          "end": 346
+          "start": 340,
+          "end": 347
         }
       },
       "arguments": {
         "span": {
-          "start": 347,
-          "end": 351
+          "start": 348,
+          "end": 352
         },
         "value": "/src"
       }
@@ -248,14 +248,14 @@
       "kind": "ENV",
       "env": {
         "span": {
-          "start": 352,
-          "end": 355
+          "start": 353,
+          "end": 356
         }
       },
       "arguments": {
         "span": {
-          "start": 356,
-          "end": 375
+          "start": 357,
+          "end": 376
         },
         "value": "GOFLAGS=-mod=vendor"
       }
@@ -264,29 +264,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 377,
-          "end": 381
+          "start": 378,
+          "end": 382
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 382,
-          "end": 386
+          "start": 383,
+          "end": 387
         },
         "value": "base"
       },
       "as_": [
         {
           "span": {
-            "start": 387,
-            "end": 389
+            "start": 388,
+            "end": 390
           }
         },
         {
           "span": {
-            "start": 390,
-            "end": 397
+            "start": 391,
+            "end": 398
           },
           "value": "version"
         }
@@ -296,14 +296,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 398,
-          "end": 401
+          "start": 399,
+          "end": 402
         }
       },
       "arguments": {
         "span": {
-          "start": 402,
-          "end": 418
+          "start": 403,
+          "end": 419
         },
         "value": "CHANNEL=mainline"
       }
@@ -312,14 +312,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 419,
-          "end": 422
+          "start": 420,
+          "end": 423
         }
       },
       "arguments": {
         "span": {
-          "start": 423,
-          "end": 432
+          "start": 424,
+          "end": 433
         },
         "value": "BUILDTAGS"
       }
@@ -328,24 +328,24 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 433,
-          "end": 436
+          "start": 434,
+          "end": 437
         }
       },
       "options": [
         {
-          "flag_start": 437,
+          "flag_start": 438,
           "name": {
             "span": {
-              "start": 439,
-              "end": 444
+              "start": 440,
+              "end": 445
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 445,
-              "end": 453
+              "start": 446,
+              "end": 454
             },
             "value": "target=."
           }
@@ -354,8 +354,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 459,
-            "end": 459
+            "start": 460,
+            "end": 460
           },
           "value": ""
         }
@@ -363,8 +363,8 @@
       "here_docs": [
         {
           "span": {
-            "start": 460,
-            "end": 2180
+            "start": 461,
+            "end": 2181
           },
           "expand": true,
           "value": "  set -e\n  tagsFile=\"./frontend/dockerfile/release/$CHANNEL/tags\"\n  if [ ! -f \"$tagsFile\" ]; then\n    echo \"No build tags found for $CHANNEL.\"\n    exit 1\n  fi\n  if [ \"$CHANNEL\" = \"mainline\" ]; then\n    VERSION=$(git describe --always --tags --match \"dockerfile/[0-9]*\" --exclude \"dockerfile/*-labs*\")\n    EXACT_TAG=$(git describe --exact-match --tags --match \"dockerfile/[0-9]*\" --exclude \"dockerfile/*-labs*\" 2>/dev/null || true)\n  else\n    VERSION=$(git describe --always --tags --match \"dockerfile/[0-9]*-$CHANNEL\")\n    EXACT_TAG=$(git describe --exact-match --tags --match \"dockerfile/[0-9]*-$CHANNEL\" 2>/dev/null || true)\n  fi\n  BUILTIN_VERSION=$(sed -n 's/^const version = \"\\(.*\\)\"$/\\1/p' ./frontend/dockerfile/version/version.go)\n  case \"$BUILTIN_VERSION\" in\n    *.*) ;;\n    *)\n      echo \"invalid frontend/dockerfile/version/version.go version: $BUILTIN_VERSION\"\n      exit 1\n      ;;\n  esac\n  case \"$EXACT_TAG\" in\n    dockerfile/*)\n      ACTUAL_VERSION=${EXACT_TAG#dockerfile/}\n      ACTUAL_VERSION=${ACTUAL_VERSION%%-*}\n      case \"$BUILTIN_VERSION\" in\n        *.*.*) ;;\n        *.*) ACTUAL_VERSION=${ACTUAL_VERSION%.*} ;;\n      esac\n      if [ \"$ACTUAL_VERSION\" != \"$BUILTIN_VERSION\" ]; then\n        echo \"frontend/dockerfile/version/version.go version $BUILTIN_VERSION does not match external frontend version $EXACT_TAG\"\n        exit 1\n      fi\n      ;;\n  esac\n  PKG=github.com/moby/buildkit/frontend/dockerfile/cmd/dockerfile-frontend\n  REVISION=$(git rev-parse HEAD)$(if ! git diff --no-ext-diff --quiet --exit-code; then echo .m; fi)\n  echo \"-X main.Version=${VERSION} -X main.Revision=${REVISION} -X main.Package=${PKG}\" | tee /tmp/.ldflags\n  echo -n \"$BUILDTAGS $(cat $tagsFile)\" | tee /tmp/.buildtags\n"
@@ -375,29 +375,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 2185,
-          "end": 2189
+          "start": 2186,
+          "end": 2190
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 2190,
-          "end": 2194
+          "start": 2191,
+          "end": 2195
         },
         "value": "base"
       },
       "as_": [
         {
           "span": {
-            "start": 2195,
-            "end": 2197
+            "start": 2196,
+            "end": 2198
           }
         },
         {
           "span": {
-            "start": 2198,
-            "end": 2203
+            "start": 2199,
+            "end": 2204
           },
           "value": "build"
         }
@@ -407,16 +407,16 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 2204,
-          "end": 2207
+          "start": 2205,
+          "end": 2208
         }
       },
       "options": [],
       "arguments": {
         "shell": {
           "span": {
-            "start": 2208,
-            "end": 2231
+            "start": 2209,
+            "end": 2232
           },
           "value": "apk add --no-cache file"
         }
@@ -427,14 +427,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 2232,
-          "end": 2235
+          "start": 2233,
+          "end": 2236
         }
       },
       "arguments": {
         "span": {
-          "start": 2236,
-          "end": 2250
+          "start": 2237,
+          "end": 2251
         },
         "value": "TARGETPLATFORM"
       }
@@ -443,92 +443,92 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 2251,
-          "end": 2254
+          "start": 2252,
+          "end": 2255
         }
       },
       "options": [
         {
-          "flag_start": 2255,
+          "flag_start": 2256,
           "name": {
             "span": {
-              "start": 2257,
-              "end": 2262
+              "start": 2258,
+              "end": 2263
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 2263,
-              "end": 2271
+              "start": 2264,
+              "end": 2272
             },
             "value": "target=."
           }
         },
         {
-          "flag_start": 2272,
+          "flag_start": 2273,
           "name": {
             "span": {
-              "start": 2274,
-              "end": 2279
+              "start": 2275,
+              "end": 2280
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 2280,
-              "end": 2310
+              "start": 2281,
+              "end": 2311
             },
             "value": "type=cache,target=/root/.cache"
           }
         },
         {
-          "flag_start": 2315,
+          "flag_start": 2316,
           "name": {
             "span": {
-              "start": 2317,
-              "end": 2322
+              "start": 2318,
+              "end": 2323
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 2323,
-              "end": 2352
+              "start": 2324,
+              "end": 2353
             },
             "value": "target=/go/pkg/mod,type=cache"
           }
         },
         {
-          "flag_start": 2357,
+          "flag_start": 2358,
           "name": {
             "span": {
-              "start": 2359,
-              "end": 2364
+              "start": 2360,
+              "end": 2365
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 2365,
-              "end": 2419
+              "start": 2366,
+              "end": 2420
             },
             "value": "source=/tmp/.ldflags,target=/tmp/.ldflags,from=version"
           }
         },
         {
-          "flag_start": 2424,
+          "flag_start": 2425,
           "name": {
             "span": {
-              "start": 2426,
-              "end": 2431
+              "start": 2427,
+              "end": 2432
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 2432,
-              "end": 2490
+              "start": 2433,
+              "end": 2491
             },
             "value": "source=/tmp/.buildtags,target=/tmp/.buildtags,from=version"
           }
@@ -537,8 +537,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 2496,
-            "end": 2496
+            "start": 2497,
+            "end": 2497
           },
           "value": ""
         }
@@ -546,8 +546,8 @@
       "here_docs": [
         {
           "span": {
-            "start": 2497,
-            "end": 2791
+            "start": 2498,
+            "end": 2792
           },
           "expand": true,
           "value": "  set -e\n  ldflags=$(cat /tmp/.ldflags)\n  buildtags=$(cat /tmp/.buildtags)\n  set -x\n  CGO_ENABLED=0 xx-go build -o /dockerfile-frontend -ldflags \"-d $ldflags\" -tags \"$buildtags netgo static_build osusergo\" ./frontend/dockerfile/cmd/dockerfile-frontend\n  xx-verify --static /dockerfile-frontend\n"
@@ -558,29 +558,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 2796,
-          "end": 2800
+          "start": 2797,
+          "end": 2801
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 2801,
-          "end": 2808
+          "start": 2802,
+          "end": 2809
         },
         "value": "scratch"
       },
       "as_": [
         {
           "span": {
-            "start": 2809,
-            "end": 2811
+            "start": 2810,
+            "end": 2812
           }
         },
         {
           "span": {
-            "start": 2812,
-            "end": 2819
+            "start": 2813,
+            "end": 2820
           },
           "value": "release"
         }
@@ -590,14 +590,14 @@
       "kind": "LABEL",
       "label": {
         "span": {
-          "start": 2820,
-          "end": 2825
+          "start": 2821,
+          "end": 2826
         }
       },
       "arguments": {
         "span": {
-          "start": 2826,
-          "end": 2868
+          "start": 2827,
+          "end": 2869
         },
         "value": "moby.buildkit.frontend.network.none=\"true\""
       }
@@ -606,14 +606,14 @@
       "kind": "LABEL",
       "label": {
         "span": {
-          "start": 2869,
-          "end": 2874
+          "start": 2870,
+          "end": 2875
         }
       },
       "arguments": {
         "span": {
-          "start": 2875,
-          "end": 3076
+          "start": 2876,
+          "end": 3077
         },
         "value": "moby.buildkit.frontend.caps=\"moby.buildkit.frontend.inputs,moby.buildkit.frontend.subrequests,moby.buildkit.frontend.contexts,moby.buildkit.frontend.gitquerystring,moby.buildkit.frontend.contexts.zstd\""
       }
@@ -622,24 +622,24 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 3077,
-          "end": 3081
+          "start": 3078,
+          "end": 3082
         }
       },
       "options": [
         {
-          "flag_start": 3082,
+          "flag_start": 3083,
           "name": {
             "span": {
-              "start": 3084,
-              "end": 3088
+              "start": 3085,
+              "end": 3089
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 3089,
-              "end": 3094
+              "start": 3090,
+              "end": 3095
             },
             "value": "build"
           }
@@ -649,8 +649,8 @@
         {
           "path": {
             "span": {
-              "start": 3095,
-              "end": 3115
+              "start": 3096,
+              "end": 3116
             },
             "value": "/dockerfile-frontend"
           }
@@ -658,8 +658,8 @@
       ],
       "dest": {
         "span": {
-          "start": 3116,
-          "end": 3140
+          "start": 3117,
+          "end": 3141
         },
         "value": "/bin/dockerfile-frontend"
       }
@@ -668,21 +668,21 @@
       "kind": "ENTRYPOINT",
       "entrypoint": {
         "span": {
-          "start": 3141,
-          "end": 3151
+          "start": 3142,
+          "end": 3152
         }
       },
       "arguments": {
         "exec": {
           "span": {
-            "start": 3152,
-            "end": 3180
+            "start": 3153,
+            "end": 3181
           },
           "value": [
             {
               "span": {
-                "start": 3154,
-                "end": 3178
+                "start": 3155,
+                "end": 3179
               },
               "value": "/bin/dockerfile-frontend"
             }
@@ -694,15 +694,15 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 3182,
-          "end": 3186
+          "start": 3183,
+          "end": 3187
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 3187,
-          "end": 3194
+          "start": 3188,
+          "end": 3195
         },
         "value": "release"
       },

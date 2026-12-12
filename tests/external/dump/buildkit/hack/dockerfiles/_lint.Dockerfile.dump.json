@@ -27,7 +27,7 @@
           "start": 48,
           "end": 63
         },
-        "value": "GO_VERSION=1.26"
+        "value": "GO_VERSION=1.27"
       }
     },
     {
@@ -43,7 +43,7 @@
           "start": 68,
           "end": 87
         },
-        "value": "ALPINE_VERSION=3.23"
+        "value": "ALPINE_VERSION=3.24"
       }
     },
     {
@@ -57,23 +57,23 @@
       "arguments": {
         "span": {
           "start": 92,
-          "end": 108
+          "end": 109
         },
-        "value": "XX_VERSION=1.9.0"
+        "value": "XX_VERSION=1.10.0"
       }
     },
     {
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 109,
-          "end": 112
+          "start": 110,
+          "end": 113
         }
       },
       "arguments": {
         "span": {
-          "start": 113,
-          "end": 137
+          "start": 114,
+          "end": 138
         },
         "value": "PROTOLINT_VERSION=0.56.4"
       }
@@ -82,30 +82,30 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 138,
-          "end": 141
+          "start": 139,
+          "end": 142
         }
       },
       "arguments": {
         "span": {
-          "start": 142,
-          "end": 171
+          "start": 143,
+          "end": 172
         },
-        "value": "GOLANGCI_LINT_VERSION=v2.12.2"
+        "value": "GOLANGCI_LINT_VERSION=v2.14.0"
       }
     },
     {
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 172,
-          "end": 175
+          "start": 173,
+          "end": 176
         }
       },
       "arguments": {
         "span": {
-          "start": 176,
-          "end": 202
+          "start": 177,
+          "end": 203
         },
         "value": "GOLANGCI_FROM_SOURCE=false"
       }
@@ -114,14 +114,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 203,
-          "end": 206
+          "start": 204,
+          "end": 207
         }
       },
       "arguments": {
         "span": {
-          "start": 207,
-          "end": 228
+          "start": 208,
+          "end": 229
         },
         "value": "GOPLS_VERSION=v0.38.0"
       }
@@ -130,14 +130,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 354,
-          "end": 357
+          "start": 355,
+          "end": 358
         }
       },
       "arguments": {
         "span": {
-          "start": 358,
-          "end": 514
+          "start": 359,
+          "end": 515
         },
         "value": "GOPLS_ANALYZERS=\"embeddirective fillreturns infertypeargs maprange modernize nonewvars noresultvalues simplifycompositelit simplifyslice unusedparams yield\""
       }
@@ -146,24 +146,24 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 516,
-          "end": 520
+          "start": 517,
+          "end": 521
         }
       },
       "options": [
         {
-          "flag_start": 521,
+          "flag_start": 522,
           "name": {
             "span": {
-              "start": 523,
-              "end": 531
+              "start": 524,
+              "end": 532
             },
             "value": "platform"
           },
           "value": {
             "span": {
-              "start": 532,
-              "end": 546
+              "start": 533,
+              "end": 547
             },
             "value": "$BUILDPLATFORM"
           }
@@ -171,22 +171,22 @@
       ],
       "image": {
         "span": {
-          "start": 547,
-          "end": 591
+          "start": 548,
+          "end": 592
         },
         "value": "golang:${GO_VERSION}-alpine${ALPINE_VERSION}"
       },
       "as_": [
         {
           "span": {
-            "start": 592,
-            "end": 594
+            "start": 593,
+            "end": 595
           }
         },
         {
           "span": {
-            "start": 595,
-            "end": 606
+            "start": 596,
+            "end": 607
           },
           "value": "golang-base"
         }
@@ -196,24 +196,24 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 607,
-          "end": 611
+          "start": 608,
+          "end": 612
         }
       },
       "options": [
         {
-          "flag_start": 612,
+          "flag_start": 613,
           "name": {
             "span": {
-              "start": 614,
-              "end": 622
+              "start": 615,
+              "end": 623
             },
             "value": "platform"
           },
           "value": {
             "span": {
-              "start": 623,
-              "end": 637
+              "start": 624,
+              "end": 638
             },
             "value": "$BUILDPLATFORM"
           }
@@ -221,22 +221,22 @@
       ],
       "image": {
         "span": {
-          "start": 638,
-          "end": 678
+          "start": 639,
+          "end": 679
         },
         "value": "yoheimuta/protolint:${PROTOLINT_VERSION}"
       },
       "as_": [
         {
           "span": {
-            "start": 679,
-            "end": 681
+            "start": 680,
+            "end": 682
           }
         },
         {
           "span": {
-            "start": 682,
-            "end": 696
+            "start": 683,
+            "end": 697
           },
           "value": "protolint-base"
         }
@@ -246,24 +246,24 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 697,
-          "end": 701
+          "start": 698,
+          "end": 702
         }
       },
       "options": [
         {
-          "flag_start": 702,
+          "flag_start": 703,
           "name": {
             "span": {
-              "start": 704,
-              "end": 712
+              "start": 705,
+              "end": 713
             },
             "value": "platform"
           },
           "value": {
             "span": {
-              "start": 713,
-              "end": 727
+              "start": 714,
+              "end": 728
             },
             "value": "$BUILDPLATFORM"
           }
@@ -271,22 +271,22 @@
       ],
       "image": {
         "span": {
-          "start": 728,
-          "end": 755
+          "start": 729,
+          "end": 756
         },
         "value": "tonistiigi/xx:${XX_VERSION}"
       },
       "as_": [
         {
           "span": {
-            "start": 756,
-            "end": 758
+            "start": 757,
+            "end": 759
           }
         },
         {
           "span": {
-            "start": 759,
-            "end": 761
+            "start": 760,
+            "end": 762
           },
           "value": "xx"
         }
@@ -296,29 +296,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 764,
-          "end": 768
+          "start": 765,
+          "end": 769
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 769,
-          "end": 780
+          "start": 770,
+          "end": 781
         },
         "value": "golang-base"
       },
       "as_": [
         {
           "span": {
-            "start": 781,
-            "end": 783
+            "start": 782,
+            "end": 784
           }
         },
         {
           "span": {
-            "start": 784,
-            "end": 798
+            "start": 785,
+            "end": 799
           },
           "value": "golangci-build"
         }
@@ -328,14 +328,14 @@
       "kind": "WORKDIR",
       "workdir": {
         "span": {
-          "start": 799,
-          "end": 806
+          "start": 800,
+          "end": 807
         }
       },
       "arguments": {
         "span": {
-          "start": 807,
-          "end": 811
+          "start": 808,
+          "end": 812
         },
         "value": "/src"
       }
@@ -344,14 +344,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 812,
-          "end": 815
+          "start": 813,
+          "end": 816
         }
       },
       "arguments": {
         "span": {
-          "start": 816,
-          "end": 837
+          "start": 817,
+          "end": 838
         },
         "value": "GOLANGCI_LINT_VERSION"
       }
@@ -360,8 +360,8 @@
       "kind": "ADD",
       "add": {
         "span": {
-          "start": 838,
-          "end": 841
+          "start": 839,
+          "end": 842
         }
       },
       "options": [],
@@ -369,8 +369,8 @@
         {
           "path": {
             "span": {
-              "start": 842,
-              "end": 912
+              "start": 843,
+              "end": 913
             },
             "value": "https://github.com/golangci/golangci-lint.git#${GOLANGCI_LINT_VERSION}"
           }
@@ -378,8 +378,8 @@
       ],
       "dest": {
         "span": {
-          "start": 913,
-          "end": 914
+          "start": 914,
+          "end": 915
         },
         "value": "."
       }
@@ -388,41 +388,41 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 915,
-          "end": 918
+          "start": 916,
+          "end": 919
         }
       },
       "options": [
         {
-          "flag_start": 919,
+          "flag_start": 920,
           "name": {
             "span": {
-              "start": 921,
-              "end": 926
+              "start": 922,
+              "end": 927
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 927,
-              "end": 956
+              "start": 928,
+              "end": 957
             },
             "value": "type=cache,target=/go/pkg/mod"
           }
         },
         {
-          "flag_start": 957,
+          "flag_start": 958,
           "name": {
             "span": {
-              "start": 959,
-              "end": 964
+              "start": 960,
+              "end": 965
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 965,
-              "end": 996
+              "start": 966,
+              "end": 997
             },
             "value": "type=cache,target=/root/.cache/"
           }
@@ -431,8 +431,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 997,
-            "end": 1012
+            "start": 998,
+            "end": 1013
           },
           "value": "go mod download"
         }
@@ -443,41 +443,41 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 1013,
-          "end": 1016
+          "start": 1014,
+          "end": 1017
         }
       },
       "options": [
         {
-          "flag_start": 1017,
+          "flag_start": 1018,
           "name": {
             "span": {
-              "start": 1019,
-              "end": 1024
+              "start": 1020,
+              "end": 1025
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 1025,
-              "end": 1054
+              "start": 1026,
+              "end": 1055
             },
             "value": "type=cache,target=/go/pkg/mod"
           }
         },
         {
-          "flag_start": 1055,
+          "flag_start": 1056,
           "name": {
             "span": {
-              "start": 1057,
-              "end": 1062
+              "start": 1058,
+              "end": 1063
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 1063,
-              "end": 1094
+              "start": 1064,
+              "end": 1095
             },
             "value": "type=cache,target=/root/.cache/"
           }
@@ -486,8 +486,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 1095,
-            "end": 1161
+            "start": 1096,
+            "end": 1162
           },
           "value": "mkdir -p out && go build -o /out/golangci-lint ./cmd/golangci-lint"
         }
@@ -498,29 +498,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 1164,
-          "end": 1168
+          "start": 1165,
+          "end": 1169
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 1169,
-          "end": 1176
+          "start": 1170,
+          "end": 1177
         },
         "value": "scratch"
       },
       "as_": [
         {
           "span": {
-            "start": 1177,
-            "end": 1179
+            "start": 1178,
+            "end": 1180
           }
         },
         {
           "span": {
-            "start": 1180,
-            "end": 1201
+            "start": 1181,
+            "end": 1202
           },
           "value": "golangci-binary-false"
         }
@@ -530,29 +530,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 1202,
-          "end": 1206
+          "start": 1203,
+          "end": 1207
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 1207,
-          "end": 1214
+          "start": 1208,
+          "end": 1215
         },
         "value": "scratch"
       },
       "as_": [
         {
           "span": {
-            "start": 1215,
-            "end": 1217
+            "start": 1216,
+            "end": 1218
           }
         },
         {
           "span": {
-            "start": 1218,
-            "end": 1238
+            "start": 1219,
+            "end": 1239
           },
           "value": "golangci-binary-true"
         }
@@ -562,24 +562,24 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 1239,
-          "end": 1243
+          "start": 1240,
+          "end": 1244
         }
       },
       "options": [
         {
-          "flag_start": 1244,
+          "flag_start": 1245,
           "name": {
             "span": {
-              "start": 1246,
-              "end": 1250
+              "start": 1247,
+              "end": 1251
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 1251,
-              "end": 1265
+              "start": 1252,
+              "end": 1266
             },
             "value": "golangci-build"
           }
@@ -589,8 +589,8 @@
         {
           "path": {
             "span": {
-              "start": 1266,
-              "end": 1284
+              "start": 1267,
+              "end": 1285
             },
             "value": "/out/golangci-lint"
           }
@@ -598,8 +598,8 @@
       ],
       "dest": {
         "span": {
-          "start": 1285,
-          "end": 1298
+          "start": 1286,
+          "end": 1299
         },
         "value": "golangci-lint"
       }
@@ -608,29 +608,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 1299,
-          "end": 1303
+          "start": 1300,
+          "end": 1304
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 1304,
-          "end": 1343
+          "start": 1305,
+          "end": 1344
         },
         "value": "golangci-binary-${GOLANGCI_FROM_SOURCE}"
       },
       "as_": [
         {
           "span": {
-            "start": 1344,
-            "end": 1346
+            "start": 1345,
+            "end": 1347
           }
         },
         {
           "span": {
-            "start": 1347,
-            "end": 1362
+            "start": 1348,
+            "end": 1363
           },
           "value": "golangci-binary"
         }
@@ -640,29 +640,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 1364,
-          "end": 1368
+          "start": 1365,
+          "end": 1369
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 1369,
-          "end": 1380
+          "start": 1370,
+          "end": 1381
         },
         "value": "golang-base"
       },
       "as_": [
         {
           "span": {
-            "start": 1381,
-            "end": 1383
+            "start": 1382,
+            "end": 1384
           }
         },
         {
           "span": {
-            "start": 1384,
-            "end": 1388
+            "start": 1385,
+            "end": 1389
           },
           "value": "base"
         }
@@ -672,14 +672,14 @@
       "kind": "ENV",
       "env": {
         "span": {
-          "start": 1389,
-          "end": 1392
+          "start": 1390,
+          "end": 1393
         }
       },
       "arguments": {
         "span": {
-          "start": 1393,
-          "end": 1418
+          "start": 1394,
+          "end": 1419
         },
         "value": "GOFLAGS=\"-buildvcs=false\""
       }
@@ -688,16 +688,16 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 1419,
-          "end": 1422
+          "start": 1420,
+          "end": 1423
         }
       },
       "options": [],
       "arguments": {
         "shell": {
           "span": {
-            "start": 1423,
-            "end": 1463
+            "start": 1424,
+            "end": 1464
           },
           "value": "apk add --no-cache gcc musl-dev yamllint"
         }
@@ -708,14 +708,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 1464,
-          "end": 1467
+          "start": 1465,
+          "end": 1468
         }
       },
       "arguments": {
         "span": {
-          "start": 1468,
-          "end": 1489
+          "start": 1469,
+          "end": 1490
         },
         "value": "GOLANGCI_LINT_VERSION"
       }
@@ -724,14 +724,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 1490,
-          "end": 1493
+          "start": 1491,
+          "end": 1494
         }
       },
       "arguments": {
         "span": {
-          "start": 1494,
-          "end": 1514
+          "start": 1495,
+          "end": 1515
         },
         "value": "GOLANGCI_FROM_SOURCE"
       }
@@ -740,35 +740,35 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 1515,
-          "end": 1519
+          "start": 1516,
+          "end": 1520
         }
       },
       "options": [
         {
-          "flag_start": 1520,
+          "flag_start": 1521,
           "name": {
             "span": {
-              "start": 1522,
-              "end": 1526
+              "start": 1523,
+              "end": 1527
             },
             "value": "link"
           },
           "value": null
         },
         {
-          "flag_start": 1527,
+          "flag_start": 1528,
           "name": {
             "span": {
-              "start": 1529,
-              "end": 1533
+              "start": 1530,
+              "end": 1534
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 1534,
-              "end": 1549
+              "start": 1535,
+              "end": 1550
             },
             "value": "golangci-binary"
           }
@@ -778,8 +778,8 @@
         {
           "path": {
             "span": {
-              "start": 1550,
-              "end": 1551
+              "start": 1551,
+              "end": 1552
             },
             "value": "/"
           }
@@ -787,8 +787,8 @@
       ],
       "dest": {
         "span": {
-          "start": 1552,
-          "end": 1561
+          "start": 1553,
+          "end": 1562
         },
         "value": "/usr/bin/"
       }
@@ -797,16 +797,16 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 1562,
-          "end": 1565
+          "start": 1563,
+          "end": 1566
         }
       },
       "options": [],
       "arguments": {
         "shell": {
           "span": {
-            "start": 1566,
-            "end": 1754
+            "start": 1567,
+            "end": 1755
           },
           "value": "[ \"${GOLANGCI_FROM_SOURCE}\" = \"true\" ] && exit 0; wget -O- -nv https://raw.githubusercontent.com/golangci/golangci-lint/${GOLANGCI_LINT_VERSION}/install.sh | sh -s ${GOLANGCI_LINT_VERSION}"
         }
@@ -817,35 +817,35 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 1755,
-          "end": 1759
+          "start": 1756,
+          "end": 1760
         }
       },
       "options": [
         {
-          "flag_start": 1760,
+          "flag_start": 1761,
           "name": {
             "span": {
-              "start": 1762,
-              "end": 1766
+              "start": 1763,
+              "end": 1767
             },
             "value": "link"
           },
           "value": null
         },
         {
-          "flag_start": 1767,
+          "flag_start": 1768,
           "name": {
             "span": {
-              "start": 1769,
-              "end": 1773
+              "start": 1770,
+              "end": 1774
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 1774,
-              "end": 1788
+              "start": 1775,
+              "end": 1789
             },
             "value": "protolint-base"
           }
@@ -855,8 +855,8 @@
         {
           "path": {
             "span": {
-              "start": 1789,
-              "end": 1813
+              "start": 1790,
+              "end": 1814
             },
             "value": "/usr/local/bin/protolint"
           }
@@ -864,8 +864,8 @@
       ],
       "dest": {
         "span": {
-          "start": 1814,
-          "end": 1838
+          "start": 1815,
+          "end": 1839
         },
         "value": "/usr/local/bin/protolint"
       }
@@ -874,35 +874,35 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 1839,
-          "end": 1843
+          "start": 1840,
+          "end": 1844
         }
       },
       "options": [
         {
-          "flag_start": 1844,
+          "flag_start": 1845,
           "name": {
             "span": {
-              "start": 1846,
-              "end": 1850
+              "start": 1847,
+              "end": 1851
             },
             "value": "link"
           },
           "value": null
         },
         {
-          "flag_start": 1851,
+          "flag_start": 1852,
           "name": {
             "span": {
-              "start": 1853,
-              "end": 1857
+              "start": 1854,
+              "end": 1858
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 1858,
-              "end": 1860
+              "start": 1859,
+              "end": 1861
             },
             "value": "xx"
           }
@@ -912,8 +912,8 @@
         {
           "path": {
             "span": {
-              "start": 1861,
-              "end": 1862
+              "start": 1862,
+              "end": 1863
             },
             "value": "/"
           }
@@ -921,8 +921,8 @@
       ],
       "dest": {
         "span": {
-          "start": 1863,
-          "end": 1864
+          "start": 1864,
+          "end": 1865
         },
         "value": "/"
       }
@@ -931,14 +931,14 @@
       "kind": "WORKDIR",
       "workdir": {
         "span": {
-          "start": 1865,
-          "end": 1872
+          "start": 1866,
+          "end": 1873
         }
       },
       "arguments": {
         "span": {
-          "start": 1873,
-          "end": 1905
+          "start": 1874,
+          "end": 1906
         },
         "value": "/go/src/github.com/moby/buildkit"
       }
@@ -947,29 +947,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 1907,
-          "end": 1911
+          "start": 1908,
+          "end": 1912
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 1912,
-          "end": 1916
+          "start": 1913,
+          "end": 1917
         },
         "value": "base"
       },
       "as_": [
         {
           "span": {
-            "start": 1917,
-            "end": 1919
+            "start": 1918,
+            "end": 1920
           }
         },
         {
           "span": {
-            "start": 1920,
-            "end": 1933
+            "start": 1921,
+            "end": 1934
           },
           "value": "golangci-lint"
         }
@@ -979,14 +979,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 1934,
-          "end": 1937
+          "start": 1935,
+          "end": 1938
         }
       },
       "arguments": {
         "span": {
-          "start": 1938,
-          "end": 1948
+          "start": 1939,
+          "end": 1949
         },
         "value": "TARGETNAME"
       }
@@ -995,14 +995,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 1949,
-          "end": 1952
+          "start": 1950,
+          "end": 1953
         }
       },
       "arguments": {
         "span": {
-          "start": 1953,
-          "end": 1962
+          "start": 1954,
+          "end": 1963
         },
         "value": "BUILDTAGS"
       }
@@ -1011,14 +1011,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 1963,
-          "end": 1966
+          "start": 1964,
+          "end": 1967
         }
       },
       "arguments": {
         "span": {
-          "start": 1967,
-          "end": 1981
+          "start": 1968,
+          "end": 1982
         },
         "value": "TARGETPLATFORM"
       }
@@ -1027,41 +1027,41 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 1982,
-          "end": 1985
+          "start": 1983,
+          "end": 1986
         }
       },
       "options": [
         {
-          "flag_start": 1986,
+          "flag_start": 1987,
           "name": {
             "span": {
-              "start": 1988,
-              "end": 1993
+              "start": 1989,
+              "end": 1994
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 1994,
-              "end": 2033
+              "start": 1995,
+              "end": 2034
             },
             "value": "target=/go/src/github.com/moby/buildkit"
           }
         },
         {
-          "flag_start": 2040,
+          "flag_start": 2041,
           "name": {
             "span": {
-              "start": 2042,
-              "end": 2047
+              "start": 2043,
+              "end": 2048
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 2048,
-              "end": 2124
+              "start": 2049,
+              "end": 2125
             },
             "value": "target=/root/.cache,type=cache,id=lint-cache-${TARGETNAME}-${TARGETPLATFORM}"
           }
@@ -1070,8 +1070,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 2129,
-            "end": 2227
+            "start": 2130,
+            "end": 2228
           },
           "value": "xx-go --wrap && \\\n  golangci-lint run --build-tags \"${BUILDTAGS}\" && \\\n  touch /golangci-lint.done"
         }
@@ -1082,29 +1082,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 2232,
-          "end": 2236
+          "start": 2233,
+          "end": 2237
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 2237,
-          "end": 2241
+          "start": 2238,
+          "end": 2242
         },
         "value": "base"
       },
       "as_": [
         {
           "span": {
-            "start": 2242,
-            "end": 2244
+            "start": 2243,
+            "end": 2245
           }
         },
         {
           "span": {
-            "start": 2245,
-            "end": 2266
+            "start": 2246,
+            "end": 2267
           },
           "value": "golangci-verify-false"
         }
@@ -1114,24 +1114,24 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 2267,
-          "end": 2270
+          "start": 2268,
+          "end": 2271
         }
       },
       "options": [
         {
-          "flag_start": 2271,
+          "flag_start": 2272,
           "name": {
             "span": {
-              "start": 2273,
-              "end": 2278
+              "start": 2274,
+              "end": 2279
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 2279,
-              "end": 2318
+              "start": 2280,
+              "end": 2319
             },
             "value": "target=/go/src/github.com/moby/buildkit"
           }
@@ -1140,8 +1140,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 2323,
-            "end": 2385
+            "start": 2324,
+            "end": 2386
           },
           "value": "golangci-lint config verify && \\\n  touch /golangci-verify.done"
         }
@@ -1152,29 +1152,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 2387,
-          "end": 2391
+          "start": 2388,
+          "end": 2392
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 2392,
-          "end": 2399
+          "start": 2393,
+          "end": 2400
         },
         "value": "scratch"
       },
       "as_": [
         {
           "span": {
-            "start": 2400,
-            "end": 2402
+            "start": 2401,
+            "end": 2403
           }
         },
         {
           "span": {
-            "start": 2403,
-            "end": 2423
+            "start": 2404,
+            "end": 2424
           },
           "value": "golangci-verify-true"
         }
@@ -1184,8 +1184,8 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 2424,
-          "end": 2428
+          "start": 2425,
+          "end": 2429
         }
       },
       "options": [],
@@ -1193,8 +1193,8 @@
         {
           "here_doc": {
             "span": {
-              "start": 2457,
-              "end": 2457
+              "start": 2458,
+              "end": 2458
             },
             "expand": true,
             "value": ""
@@ -1203,8 +1203,8 @@
       ],
       "dest": {
         "span": {
-          "start": 2435,
-          "end": 2456
+          "start": 2436,
+          "end": 2457
         },
         "value": "/golangci-verify.done"
       }
@@ -1213,29 +1213,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 2462,
-          "end": 2466
+          "start": 2463,
+          "end": 2467
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 2467,
-          "end": 2506
+          "start": 2468,
+          "end": 2507
         },
         "value": "golangci-verify-${GOLANGCI_FROM_SOURCE}"
       },
       "as_": [
         {
           "span": {
-            "start": 2507,
-            "end": 2509
+            "start": 2508,
+            "end": 2510
           }
         },
         {
           "span": {
-            "start": 2510,
-            "end": 2525
+            "start": 2511,
+            "end": 2526
           },
           "value": "golangci-verify"
         }
@@ -1245,29 +1245,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 2527,
-          "end": 2531
+          "start": 2528,
+          "end": 2532
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 2532,
-          "end": 2536
+          "start": 2533,
+          "end": 2537
         },
         "value": "base"
       },
       "as_": [
         {
           "span": {
-            "start": 2537,
-            "end": 2539
+            "start": 2538,
+            "end": 2540
           }
         },
         {
           "span": {
-            "start": 2540,
-            "end": 2548
+            "start": 2541,
+            "end": 2549
           },
           "value": "yamllint"
         }
@@ -1277,24 +1277,24 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 2549,
-          "end": 2552
+          "start": 2550,
+          "end": 2553
         }
       },
       "options": [
         {
-          "flag_start": 2553,
+          "flag_start": 2554,
           "name": {
             "span": {
-              "start": 2555,
-              "end": 2560
+              "start": 2556,
+              "end": 2561
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 2561,
-              "end": 2600
+              "start": 2562,
+              "end": 2601
             },
             "value": "target=/go/src/github.com/moby/buildkit"
           }
@@ -1303,8 +1303,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 2605,
-            "end": 2669
+            "start": 2606,
+            "end": 2670
           },
           "value": "yamllint -c .yamllint.yml --strict . && \\\n  touch /yamllint.done"
         }
@@ -1315,29 +1315,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 2671,
-          "end": 2675
+          "start": 2672,
+          "end": 2676
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 2676,
-          "end": 2680
+          "start": 2677,
+          "end": 2681
         },
         "value": "base"
       },
       "as_": [
         {
           "span": {
-            "start": 2681,
-            "end": 2683
+            "start": 2682,
+            "end": 2684
           }
         },
         {
           "span": {
-            "start": 2684,
-            "end": 2693
+            "start": 2685,
+            "end": 2694
           },
           "value": "protolint"
         }
@@ -1347,24 +1347,24 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 2694,
-          "end": 2697
+          "start": 2695,
+          "end": 2698
         }
       },
       "options": [
         {
-          "flag_start": 2698,
+          "flag_start": 2699,
           "name": {
             "span": {
-              "start": 2700,
-              "end": 2705
+              "start": 2701,
+              "end": 2706
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 2706,
-              "end": 2745
+              "start": 2707,
+              "end": 2746
             },
             "value": "target=/go/src/github.com/moby/buildkit"
           }
@@ -1373,8 +1373,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 2750,
-            "end": 2795
+            "start": 2751,
+            "end": 2796
           },
           "value": "protolint lint . && \\\n  touch /protolint.done"
         }
@@ -1385,29 +1385,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 2797,
-          "end": 2801
+          "start": 2798,
+          "end": 2802
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 2802,
-          "end": 2813
+          "start": 2803,
+          "end": 2814
         },
         "value": "golang-base"
       },
       "as_": [
         {
           "span": {
-            "start": 2814,
-            "end": 2816
+            "start": 2815,
+            "end": 2817
           }
         },
         {
           "span": {
-            "start": 2817,
-            "end": 2822
+            "start": 2818,
+            "end": 2823
           },
           "value": "gopls"
         }
@@ -1417,16 +1417,16 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 2823,
-          "end": 2826
+          "start": 2824,
+          "end": 2827
         }
       },
       "options": [],
       "arguments": {
         "shell": {
           "span": {
-            "start": 2827,
-            "end": 2849
+            "start": 2828,
+            "end": 2850
           },
           "value": "apk add --no-cache git"
         }
@@ -1437,14 +1437,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 2850,
-          "end": 2853
+          "start": 2851,
+          "end": 2854
         }
       },
       "arguments": {
         "span": {
-          "start": 2854,
-          "end": 2867
+          "start": 2855,
+          "end": 2868
         },
         "value": "GOPLS_VERSION"
       }
@@ -1453,14 +1453,14 @@
       "kind": "WORKDIR",
       "workdir": {
         "span": {
-          "start": 2868,
-          "end": 2875
+          "start": 2869,
+          "end": 2876
         }
       },
       "arguments": {
         "span": {
-          "start": 2876,
-          "end": 2880
+          "start": 2877,
+          "end": 2881
         },
         "value": "/src"
       }
@@ -1469,16 +1469,16 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 2881,
-          "end": 2884
+          "start": 2882,
+          "end": 2885
         }
       },
       "options": [],
       "arguments": {
         "shell": {
           "span": {
-            "start": 2885,
-            "end": 2979
+            "start": 2886,
+            "end": 2980
           },
           "value": "git clone https://github.com/golang/tools.git && \\\n  cd tools && git checkout ${GOPLS_VERSION}"
         }
@@ -1489,14 +1489,14 @@
       "kind": "WORKDIR",
       "workdir": {
         "span": {
-          "start": 2980,
-          "end": 2987
+          "start": 2981,
+          "end": 2988
         }
       },
       "arguments": {
         "span": {
-          "start": 2988,
-          "end": 2999
+          "start": 2989,
+          "end": 3000
         },
         "value": "tools/gopls"
       }
@@ -1505,14 +1505,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 3000,
-          "end": 3003
+          "start": 3001,
+          "end": 3004
         }
       },
       "arguments": {
         "span": {
-          "start": 3004,
-          "end": 3019
+          "start": 3005,
+          "end": 3020
         },
         "value": "GOPLS_ANALYZERS"
       }
@@ -1521,16 +1521,16 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 3020,
-          "end": 3023
+          "start": 3021,
+          "end": 3024
         }
       },
       "options": [],
       "arguments": {
         "shell": {
           "span": {
-            "start": 3031,
-            "end": 3031
+            "start": 3032,
+            "end": 3032
           },
           "value": ""
         }
@@ -1538,8 +1538,8 @@
       "here_docs": [
         {
           "span": {
-            "start": 3032,
-            "end": 3796
+            "start": 3033,
+            "end": 3797
           },
           "expand": false,
           "value": "  set -ex\n  mkdir -p /out\n  for analyzer in ${GOPLS_ANALYZERS}; do\n    mkdir -p internal/cmd/$analyzer\n    if [ \"$analyzer\" = \"modernize\" ]; then\n      cat <<'eot' > internal/cmd/$analyzer/main.go\npackage main\n\nimport (\n\t\"golang.org/x/tools/go/analysis/multichecker\"\n\t\"golang.org/x/tools/go/analysis/passes/modernize\"\n)\n\nfunc main() { multichecker.Main(modernize.Suite...) }\neot\n    else\n      pkg=\"golang.org/x/tools/gopls/internal/analysis/$analyzer\"\n      cat <<eot > internal/cmd/$analyzer/main.go\npackage main\n\nimport (\n\t\"golang.org/x/tools/go/analysis/singlechecker\"\n\tanalyzer \"${pkg}\"\n)\n\nfunc main() { singlechecker.Main(analyzer.Analyzer) }\neot\n    fi\n    echo \"Analyzing with ${analyzer}...\"\n    go build -o /out/$analyzer ./internal/cmd/$analyzer\n  done\n"
@@ -1550,29 +1550,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 3801,
-          "end": 3805
+          "start": 3802,
+          "end": 3806
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 3806,
-          "end": 3817
+          "start": 3807,
+          "end": 3818
         },
         "value": "golang-base"
       },
       "as_": [
         {
           "span": {
-            "start": 3818,
-            "end": 3820
+            "start": 3819,
+            "end": 3821
           }
         },
         {
           "span": {
-            "start": 3821,
-            "end": 3834
+            "start": 3822,
+            "end": 3835
           },
           "value": "gopls-analyze"
         }
@@ -1582,35 +1582,35 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 3835,
-          "end": 3839
+          "start": 3836,
+          "end": 3840
         }
       },
       "options": [
         {
-          "flag_start": 3840,
+          "flag_start": 3841,
           "name": {
             "span": {
-              "start": 3842,
-              "end": 3846
+              "start": 3843,
+              "end": 3847
             },
             "value": "link"
           },
           "value": null
         },
         {
-          "flag_start": 3847,
+          "flag_start": 3848,
           "name": {
             "span": {
-              "start": 3849,
-              "end": 3853
+              "start": 3850,
+              "end": 3854
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 3854,
-              "end": 3856
+              "start": 3855,
+              "end": 3857
             },
             "value": "xx"
           }
@@ -1620,8 +1620,8 @@
         {
           "path": {
             "span": {
-              "start": 3857,
-              "end": 3858
+              "start": 3858,
+              "end": 3859
             },
             "value": "/"
           }
@@ -1629,8 +1629,8 @@
       ],
       "dest": {
         "span": {
-          "start": 3859,
-          "end": 3860
+          "start": 3860,
+          "end": 3861
         },
         "value": "/"
       }
@@ -1639,14 +1639,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 3861,
-          "end": 3864
+          "start": 3862,
+          "end": 3865
         }
       },
       "arguments": {
         "span": {
-          "start": 3865,
-          "end": 3880
+          "start": 3866,
+          "end": 3881
         },
         "value": "GOPLS_ANALYZERS"
       }
@@ -1655,14 +1655,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 3881,
-          "end": 3884
+          "start": 3882,
+          "end": 3885
         }
       },
       "arguments": {
         "span": {
-          "start": 3885,
-          "end": 3895
+          "start": 3886,
+          "end": 3896
         },
         "value": "TARGETNAME"
       }
@@ -1671,14 +1671,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 3896,
-          "end": 3899
+          "start": 3897,
+          "end": 3900
         }
       },
       "arguments": {
         "span": {
-          "start": 3900,
-          "end": 3914
+          "start": 3901,
+          "end": 3915
         },
         "value": "TARGETPLATFORM"
       }
@@ -1687,14 +1687,14 @@
       "kind": "WORKDIR",
       "workdir": {
         "span": {
-          "start": 3915,
-          "end": 3922
+          "start": 3916,
+          "end": 3923
         }
       },
       "arguments": {
         "span": {
-          "start": 3923,
-          "end": 3955
+          "start": 3924,
+          "end": 3956
         },
         "value": "/go/src/github.com/moby/buildkit"
       }
@@ -1703,58 +1703,58 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 3956,
-          "end": 3959
+          "start": 3957,
+          "end": 3960
         }
       },
       "options": [
         {
-          "flag_start": 3960,
+          "flag_start": 3961,
           "name": {
             "span": {
-              "start": 3962,
-              "end": 3967
+              "start": 3963,
+              "end": 3968
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 3968,
-              "end": 3976
+              "start": 3969,
+              "end": 3977
             },
             "value": "target=."
           }
         },
         {
-          "flag_start": 3981,
+          "flag_start": 3982,
           "name": {
             "span": {
-              "start": 3983,
-              "end": 3988
+              "start": 3984,
+              "end": 3989
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 3989,
-              "end": 4065
+              "start": 3990,
+              "end": 4066
             },
             "value": "target=/root/.cache,type=cache,id=lint-cache-${TARGETNAME}-${TARGETPLATFORM}"
           }
         },
         {
-          "flag_start": 4070,
+          "flag_start": 4071,
           "name": {
             "span": {
-              "start": 4072,
-              "end": 4077
+              "start": 4073,
+              "end": 4078
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 4078,
-              "end": 4124
+              "start": 4079,
+              "end": 4125
             },
             "value": "target=/gopls-analyzers,from=gopls,source=/out"
           }
@@ -1763,8 +1763,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 4130,
-            "end": 4130
+            "start": 4131,
+            "end": 4131
           },
           "value": ""
         }
@@ -1772,8 +1772,8 @@
       "here_docs": [
         {
           "span": {
-            "start": 4131,
-            "end": 4257
+            "start": 4132,
+            "end": 4258
           },
           "expand": true,
           "value": "  set -ex\n  xx-go --wrap\n  for analyzer in ${GOPLS_ANALYZERS}; do\n    go vet -vettool=/gopls-analyzers/$analyzer ./...\n  done\n"
@@ -1784,29 +1784,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 4262,
-          "end": 4266
+          "start": 4263,
+          "end": 4267
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 4267,
-          "end": 4278
+          "start": 4268,
+          "end": 4279
         },
         "value": "golang-base"
       },
       "as_": [
         {
           "span": {
-            "start": 4279,
-            "end": 4281
+            "start": 4280,
+            "end": 4282
           }
         },
         {
           "span": {
-            "start": 4282,
-            "end": 4299
+            "start": 4283,
+            "end": 4300
           },
           "value": "modernize-fix-run"
         }
@@ -1816,16 +1816,16 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 4300,
-          "end": 4303
+          "start": 4301,
+          "end": 4304
         }
       },
       "options": [],
       "arguments": {
         "shell": {
           "span": {
-            "start": 4304,
-            "end": 4326
+            "start": 4305,
+            "end": 4327
           },
           "value": "apk add --no-cache git"
         }
@@ -1836,35 +1836,35 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 4327,
-          "end": 4331
+          "start": 4328,
+          "end": 4332
         }
       },
       "options": [
         {
-          "flag_start": 4332,
+          "flag_start": 4333,
           "name": {
             "span": {
-              "start": 4334,
-              "end": 4338
+              "start": 4335,
+              "end": 4339
             },
             "value": "link"
           },
           "value": null
         },
         {
-          "flag_start": 4339,
+          "flag_start": 4340,
           "name": {
             "span": {
-              "start": 4341,
-              "end": 4345
+              "start": 4342,
+              "end": 4346
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 4346,
-              "end": 4348
+              "start": 4347,
+              "end": 4349
             },
             "value": "xx"
           }
@@ -1874,8 +1874,8 @@
         {
           "path": {
             "span": {
-              "start": 4349,
-              "end": 4350
+              "start": 4350,
+              "end": 4351
             },
             "value": "/"
           }
@@ -1883,8 +1883,8 @@
       ],
       "dest": {
         "span": {
-          "start": 4351,
-          "end": 4352
+          "start": 4352,
+          "end": 4353
         },
         "value": "/"
       }
@@ -1893,14 +1893,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 4353,
-          "end": 4356
+          "start": 4354,
+          "end": 4357
         }
       },
       "arguments": {
         "span": {
-          "start": 4357,
-          "end": 4367
+          "start": 4358,
+          "end": 4368
         },
         "value": "TARGETNAME"
       }
@@ -1909,14 +1909,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 4368,
-          "end": 4371
+          "start": 4369,
+          "end": 4372
         }
       },
       "arguments": {
         "span": {
-          "start": 4372,
-          "end": 4386
+          "start": 4373,
+          "end": 4387
         },
         "value": "TARGETPLATFORM"
       }
@@ -1925,14 +1925,14 @@
       "kind": "WORKDIR",
       "workdir": {
         "span": {
-          "start": 4387,
-          "end": 4394
+          "start": 4388,
+          "end": 4395
         }
       },
       "arguments": {
         "span": {
-          "start": 4395,
-          "end": 4427
+          "start": 4396,
+          "end": 4428
         },
         "value": "/go/src/github.com/moby/buildkit"
       }
@@ -1941,58 +1941,58 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 4428,
-          "end": 4431
+          "start": 4429,
+          "end": 4432
         }
       },
       "options": [
         {
-          "flag_start": 4432,
+          "flag_start": 4433,
           "name": {
             "span": {
-              "start": 4434,
-              "end": 4439
+              "start": 4435,
+              "end": 4440
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 4440,
-              "end": 4451
+              "start": 4441,
+              "end": 4452
             },
             "value": "target=.,rw"
           }
         },
         {
-          "flag_start": 4456,
+          "flag_start": 4457,
           "name": {
             "span": {
-              "start": 4458,
-              "end": 4463
+              "start": 4459,
+              "end": 4464
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 4464,
-              "end": 4540
+              "start": 4465,
+              "end": 4541
             },
             "value": "target=/root/.cache,type=cache,id=lint-cache-${TARGETNAME}-${TARGETPLATFORM}"
           }
         },
         {
-          "flag_start": 4545,
+          "flag_start": 4546,
           "name": {
             "span": {
-              "start": 4547,
-              "end": 4552
+              "start": 4548,
+              "end": 4553
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 4553,
-              "end": 4599
+              "start": 4554,
+              "end": 4600
             },
             "value": "target=/gopls-analyzers,from=gopls,source=/out"
           }
@@ -2001,8 +2001,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 4605,
-            "end": 4605
+            "start": 4606,
+            "end": 4606
           },
           "value": ""
         }
@@ -2010,8 +2010,8 @@
       "here_docs": [
         {
           "span": {
-            "start": 4606,
-            "end": 4819
+            "start": 4607,
+            "end": 4820
           },
           "expand": true,
           "value": "  set -ex\n  xx-go --wrap\n  mkdir /out\n  /gopls-analyzers/modernize -fix ./...\n  for file in $(git status --porcelain | awk '/^ M/ {print $2}'); do\n    mkdir -p /out/$(dirname $file)\n    cp $file /out/$file\n  done\n"
@@ -2022,29 +2022,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 4824,
-          "end": 4828
+          "start": 4825,
+          "end": 4829
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 4829,
-          "end": 4836
+          "start": 4830,
+          "end": 4837
         },
         "value": "scratch"
       },
       "as_": [
         {
           "span": {
-            "start": 4837,
-            "end": 4839
+            "start": 4838,
+            "end": 4840
           }
         },
         {
           "span": {
-            "start": 4840,
-            "end": 4853
+            "start": 4841,
+            "end": 4854
           },
           "value": "modernize-fix"
         }
@@ -2054,35 +2054,35 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 4854,
-          "end": 4858
+          "start": 4855,
+          "end": 4859
         }
       },
       "options": [
         {
-          "flag_start": 4859,
+          "flag_start": 4860,
           "name": {
             "span": {
-              "start": 4861,
-              "end": 4865
+              "start": 4862,
+              "end": 4866
             },
             "value": "link"
           },
           "value": null
         },
         {
-          "flag_start": 4866,
+          "flag_start": 4867,
           "name": {
             "span": {
-              "start": 4868,
-              "end": 4872
+              "start": 4869,
+              "end": 4873
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 4873,
-              "end": 4890
+              "start": 4874,
+              "end": 4891
             },
             "value": "modernize-fix-run"
           }
@@ -2092,8 +2092,8 @@
         {
           "path": {
             "span": {
-              "start": 4891,
-              "end": 4895
+              "start": 4892,
+              "end": 4896
             },
             "value": "/out"
           }
@@ -2101,8 +2101,8 @@
       ],
       "dest": {
         "span": {
-          "start": 4896,
-          "end": 4897
+          "start": 4897,
+          "end": 4898
         },
         "value": "/"
       }
@@ -2111,15 +2111,15 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 4899,
-          "end": 4903
+          "start": 4900,
+          "end": 4904
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 4904,
-          "end": 4911
+          "start": 4905,
+          "end": 4912
         },
         "value": "scratch"
       },
@@ -2129,35 +2129,35 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 4912,
-          "end": 4916
+          "start": 4913,
+          "end": 4917
         }
       },
       "options": [
         {
-          "flag_start": 4917,
+          "flag_start": 4918,
           "name": {
             "span": {
-              "start": 4919,
-              "end": 4923
+              "start": 4920,
+              "end": 4924
             },
             "value": "link"
           },
           "value": null
         },
         {
-          "flag_start": 4924,
+          "flag_start": 4925,
           "name": {
             "span": {
-              "start": 4926,
-              "end": 4930
+              "start": 4927,
+              "end": 4931
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 4931,
-              "end": 4944
+              "start": 4932,
+              "end": 4945
             },
             "value": "golangci-lint"
           }
@@ -2167,8 +2167,8 @@
         {
           "path": {
             "span": {
-              "start": 4945,
-              "end": 4964
+              "start": 4946,
+              "end": 4965
             },
             "value": "/golangci-lint.done"
           }
@@ -2176,8 +2176,8 @@
       ],
       "dest": {
         "span": {
-          "start": 4965,
-          "end": 4966
+          "start": 4966,
+          "end": 4967
         },
         "value": "/"
       }
@@ -2186,35 +2186,35 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 4967,
-          "end": 4971
+          "start": 4968,
+          "end": 4972
         }
       },
       "options": [
         {
-          "flag_start": 4972,
+          "flag_start": 4973,
           "name": {
             "span": {
-              "start": 4974,
-              "end": 4978
+              "start": 4975,
+              "end": 4979
             },
             "value": "link"
           },
           "value": null
         },
         {
-          "flag_start": 4979,
+          "flag_start": 4980,
           "name": {
             "span": {
-              "start": 4981,
-              "end": 4985
+              "start": 4982,
+              "end": 4986
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 4986,
-              "end": 5001
+              "start": 4987,
+              "end": 5002
             },
             "value": "golangci-verify"
           }
@@ -2224,8 +2224,8 @@
         {
           "path": {
             "span": {
-              "start": 5002,
-              "end": 5023
+              "start": 5003,
+              "end": 5024
             },
             "value": "/golangci-verify.done"
           }
@@ -2233,8 +2233,8 @@
       ],
       "dest": {
         "span": {
-          "start": 5024,
-          "end": 5025
+          "start": 5025,
+          "end": 5026
         },
         "value": "/"
       }
@@ -2243,35 +2243,35 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 5026,
-          "end": 5030
+          "start": 5027,
+          "end": 5031
         }
       },
       "options": [
         {
-          "flag_start": 5031,
+          "flag_start": 5032,
           "name": {
             "span": {
-              "start": 5033,
-              "end": 5037
+              "start": 5034,
+              "end": 5038
             },
             "value": "link"
           },
           "value": null
         },
         {
-          "flag_start": 5038,
+          "flag_start": 5039,
           "name": {
             "span": {
-              "start": 5040,
-              "end": 5044
+              "start": 5041,
+              "end": 5045
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 5045,
-              "end": 5053
+              "start": 5046,
+              "end": 5054
             },
             "value": "yamllint"
           }
@@ -2281,8 +2281,8 @@
         {
           "path": {
             "span": {
-              "start": 5054,
-              "end": 5068
+              "start": 5055,
+              "end": 5069
             },
             "value": "/yamllint.done"
           }
@@ -2290,8 +2290,8 @@
       ],
       "dest": {
         "span": {
-          "start": 5069,
-          "end": 5070
+          "start": 5070,
+          "end": 5071
         },
         "value": "/"
       }
@@ -2300,35 +2300,35 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 5071,
-          "end": 5075
+          "start": 5072,
+          "end": 5076
         }
       },
       "options": [
         {
-          "flag_start": 5076,
+          "flag_start": 5077,
           "name": {
             "span": {
-              "start": 5078,
-              "end": 5082
+              "start": 5079,
+              "end": 5083
             },
             "value": "link"
           },
           "value": null
         },
         {
-          "flag_start": 5083,
+          "flag_start": 5084,
           "name": {
             "span": {
-              "start": 5085,
-              "end": 5089
+              "start": 5086,
+              "end": 5090
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 5090,
-              "end": 5099
+              "start": 5091,
+              "end": 5100
             },
             "value": "protolint"
           }
@@ -2338,8 +2338,8 @@
         {
           "path": {
             "span": {
-              "start": 5100,
-              "end": 5115
+              "start": 5101,
+              "end": 5116
             },
             "value": "/protolint.done"
           }
@@ -2347,8 +2347,8 @@
       ],
       "dest": {
         "span": {
-          "start": 5116,
-          "end": 5117
+          "start": 5117,
+          "end": 5118
         },
         "value": "/"
       }

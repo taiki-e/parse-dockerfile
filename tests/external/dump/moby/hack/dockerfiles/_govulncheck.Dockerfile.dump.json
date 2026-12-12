@@ -27,37 +27,37 @@
           "start": 34,
           "end": 51
         },
-        "value": "GO_VERSION=1.26.9"
+        "value": "GO_VERSION=1.27.4"
       }
     },
     {
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 52,
-          "end": 55
+          "start": 174,
+          "end": 177
         }
       },
       "arguments": {
         "span": {
-          "start": 56,
-          "end": 82
+          "start": 178,
+          "end": 204
         },
-        "value": "GOVULNCHECK_VERSION=v1.1.4"
+        "value": "GOVULNCHECK_VERSION=v1.9.0"
       }
     },
     {
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 83,
-          "end": 86
+          "start": 205,
+          "end": 208
         }
       },
       "arguments": {
         "span": {
-          "start": 87,
-          "end": 98
+          "start": 209,
+          "end": 220
         },
         "value": "FORMAT=text"
       }
@@ -66,29 +66,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 100,
-          "end": 104
+          "start": 222,
+          "end": 226
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 105,
-          "end": 132
+          "start": 227,
+          "end": 254
         },
         "value": "golang:${GO_VERSION}-alpine"
       },
       "as_": [
         {
           "span": {
-            "start": 133,
-            "end": 135
+            "start": 255,
+            "end": 257
           }
         },
         {
           "span": {
-            "start": 136,
-            "end": 140
+            "start": 258,
+            "end": 262
           },
           "value": "base"
         }
@@ -98,14 +98,14 @@
       "kind": "WORKDIR",
       "workdir": {
         "span": {
-          "start": 141,
-          "end": 148
+          "start": 263,
+          "end": 270
         }
       },
       "arguments": {
         "span": {
-          "start": 149,
-          "end": 162
+          "start": 271,
+          "end": 284
         },
         "value": "/usr/src/moby"
       }
@@ -114,16 +114,16 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 163,
-          "end": 166
+          "start": 285,
+          "end": 288
         }
       },
       "options": [],
       "arguments": {
         "shell": {
           "span": {
-            "start": 167,
-            "end": 198
+            "start": 289,
+            "end": 320
           },
           "value": "apk add --no-cache jq moreutils"
         }
@@ -134,14 +134,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 199,
-          "end": 202
+          "start": 321,
+          "end": 324
         }
       },
       "arguments": {
         "span": {
-          "start": 203,
-          "end": 222
+          "start": 325,
+          "end": 344
         },
         "value": "GOVULNCHECK_VERSION"
       }
@@ -150,8 +150,8 @@
       "kind": "ADD",
       "add": {
         "span": {
-          "start": 223,
-          "end": 226
+          "start": 345,
+          "end": 348
         }
       },
       "options": [],
@@ -159,8 +159,8 @@
         {
           "path": {
             "span": {
-              "start": 227,
-              "end": 303
+              "start": 349,
+              "end": 425
             },
             "value": "https://github.com/golang/vuln.git?ref=${GOVULNCHECK_VERSION}&keep-git-dir=1"
           }
@@ -168,8 +168,8 @@
       ],
       "dest": {
         "span": {
-          "start": 304,
-          "end": 329
+          "start": 426,
+          "end": 451
         },
         "value": "/go/src/golang.org/x/vuln"
       }
@@ -178,41 +178,41 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 330,
-          "end": 333
+          "start": 452,
+          "end": 455
         }
       },
       "options": [
         {
-          "flag_start": 334,
+          "flag_start": 456,
           "name": {
             "span": {
-              "start": 336,
-              "end": 341
+              "start": 458,
+              "end": 463
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 342,
-              "end": 372
+              "start": 464,
+              "end": 494
             },
             "value": "type=cache,target=/root/.cache"
           }
         },
         {
-          "flag_start": 379,
+          "flag_start": 501,
           "name": {
             "span": {
-              "start": 381,
-              "end": 386
+              "start": 503,
+              "end": 508
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 387,
-              "end": 416
+              "start": 509,
+              "end": 538
             },
             "value": "type=cache,target=/go/pkg/mod"
           }
@@ -221,8 +221,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 423,
-            "end": 489
+            "start": 545,
+            "end": 611
           },
           "value": "cd /go/src/golang.org/x/vuln && \\\n    go install ./cmd/govulncheck"
         }
@@ -233,29 +233,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 491,
-          "end": 495
+          "start": 613,
+          "end": 617
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 496,
-          "end": 500
+          "start": 618,
+          "end": 622
         },
         "value": "base"
       },
       "as_": [
         {
           "span": {
-            "start": 501,
-            "end": 503
+            "start": 623,
+            "end": 625
           }
         },
         {
           "span": {
-            "start": 504,
-            "end": 507
+            "start": 626,
+            "end": 629
           },
           "value": "run"
         }
@@ -265,14 +265,14 @@
       "kind": "ARG",
       "arg": {
         "span": {
-          "start": 508,
-          "end": 511
+          "start": 630,
+          "end": 633
         }
       },
       "arguments": {
         "span": {
-          "start": 512,
-          "end": 518
+          "start": 634,
+          "end": 640
         },
         "value": "FORMAT"
       }
@@ -281,24 +281,24 @@
       "kind": "RUN",
       "run": {
         "span": {
-          "start": 519,
-          "end": 522
+          "start": 641,
+          "end": 644
         }
       },
       "options": [
         {
-          "flag_start": 523,
+          "flag_start": 645,
           "name": {
             "span": {
-              "start": 525,
-              "end": 530
+              "start": 647,
+              "end": 652
             },
             "value": "mount"
           },
           "value": {
             "span": {
-              "start": 531,
-              "end": 552
+              "start": 653,
+              "end": 674
             },
             "value": "type=bind,target=.,rw"
           }
@@ -307,8 +307,8 @@
       "arguments": {
         "shell": {
           "span": {
-            "start": 558,
-            "end": 558
+            "start": 680,
+            "end": 680
           },
           "value": ""
         }
@@ -316,11 +316,11 @@
       "here_docs": [
         {
           "span": {
-            "start": 559,
-            "end": 647
+            "start": 681,
+            "end": 923
           },
           "expand": true,
-          "value": "  set -ex\n  mkdir /out\n  govulncheck -format ${FORMAT} ./... | tee /out/govulncheck.out\n"
+          "value": "  set -ex\n  mkdir /out\n  rc=0\n  govulncheck -format ${FORMAT} ./... > /out/govulncheck.out || rc=$?\n  cat /out/govulncheck.out\n  # Exit status 3 means vulnerabilities were found and reported in text mode.\n  [ \"$rc\" -eq 0 ] || [ \"$rc\" -eq 3 ]\n"
         }
       ]
     },
@@ -328,29 +328,29 @@
       "kind": "FROM",
       "from": {
         "span": {
-          "start": 652,
-          "end": 656
+          "start": 928,
+          "end": 932
         }
       },
       "options": [],
       "image": {
         "span": {
-          "start": 657,
-          "end": 664
+          "start": 933,
+          "end": 940
         },
         "value": "scratch"
       },
       "as_": [
         {
           "span": {
-            "start": 665,
-            "end": 667
+            "start": 941,
+            "end": 943
           }
         },
         {
           "span": {
-            "start": 668,
-            "end": 674
+            "start": 944,
+            "end": 950
           },
           "value": "output"
         }
@@ -360,24 +360,24 @@
       "kind": "COPY",
       "copy": {
         "span": {
-          "start": 675,
-          "end": 679
+          "start": 951,
+          "end": 955
         }
       },
       "options": [
         {
-          "flag_start": 680,
+          "flag_start": 956,
           "name": {
             "span": {
-              "start": 682,
-              "end": 686
+              "start": 958,
+              "end": 962
             },
             "value": "from"
           },
           "value": {
             "span": {
-              "start": 687,
-              "end": 690
+              "start": 963,
+              "end": 966
             },
             "value": "run"
           }
@@ -387,8 +387,8 @@
         {
           "path": {
             "span": {
-              "start": 691,
-              "end": 695
+              "start": 967,
+              "end": 971
             },
             "value": "/out"
           }
@@ -396,8 +396,8 @@
       ],
       "dest": {
         "span": {
-          "start": 696,
-          "end": 697
+          "start": 972,
+          "end": 973
         },
         "value": "/"
       }

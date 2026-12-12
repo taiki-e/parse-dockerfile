@@ -109,7 +109,7 @@
           "start": 7340,
           "end": 7357
         },
-        "value": "GO_VERSION=1.26.9"
+        "value": "GO_VERSION=1.27.4"
       }
     },
     {

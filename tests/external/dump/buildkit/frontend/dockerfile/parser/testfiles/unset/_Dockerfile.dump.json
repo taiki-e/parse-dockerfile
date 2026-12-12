@@ -1,0 +1,200 @@
+{
+  "parser_directives": {
+    "syntax": null,
+    "escape": null,
+    "check": null
+  },
+  "instructions": [
+    {
+      "kind": "FROM",
+      "from": {
+        "span": {
+          "start": 0,
+          "end": 4
+        }
+      },
+      "options": [],
+      "image": {
+        "span": {
+          "start": 5,
+          "end": 12
+        },
+        "value": "busybox"
+      },
+      "as_": null
+    },
+    {
+      "kind": "ENV",
+      "env": {
+        "span": {
+          "start": 13,
+          "end": 16
+        }
+      },
+      "arguments": {
+        "span": {
+          "start": 17,
+          "end": 32
+        },
+        "value": "--unset FOO BAR"
+      }
+    },
+    {
+      "kind": "ENV",
+      "env": {
+        "span": {
+          "start": 33,
+          "end": 36
+        }
+      },
+      "arguments": {
+        "span": {
+          "start": 37,
+          "end": 53
+        },
+        "value": "--unset=true FOO"
+      }
+    },
+    {
+      "kind": "ENV",
+      "env": {
+        "span": {
+          "start": 54,
+          "end": 57
+        }
+      },
+      "arguments": {
+        "span": {
+          "start": 58,
+          "end": 79
+        },
+        "value": "--unset=false FOO=bar"
+      }
+    },
+    {
+      "kind": "LABEL",
+      "label": {
+        "span": {
+          "start": 80,
+          "end": 85
+        }
+      },
+      "arguments": {
+        "span": {
+          "start": 86,
+          "end": 105
+        },
+        "value": "--unset foo bar.baz"
+      }
+    },
+    {
+      "kind": "LABEL",
+      "label": {
+        "span": {
+          "start": 106,
+          "end": 111
+        }
+      },
+      "arguments": {
+        "span": {
+          "start": 112,
+          "end": 133
+        },
+        "value": "--unset=false foo=bar"
+      }
+    },
+    {
+      "kind": "VOLUME",
+      "volume": {
+        "span": {
+          "start": 134,
+          "end": 140
+        }
+      },
+      "arguments": {
+        "string": [
+          {
+            "span": {
+              "start": 141,
+              "end": 148
+            },
+            "value": "--unset"
+          },
+          {
+            "span": {
+              "start": 149,
+              "end": 153
+            },
+            "value": "/foo"
+          },
+          {
+            "span": {
+              "start": 154,
+              "end": 158
+            },
+            "value": "/bar"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "VOLUME",
+      "volume": {
+        "span": {
+          "start": 159,
+          "end": 165
+        }
+      },
+      "arguments": {
+        "string": [
+          {
+            "span": {
+              "start": 166,
+              "end": 173
+            },
+            "value": "--unset"
+          },
+          {
+            "span": {
+              "start": 174,
+              "end": 182
+            },
+            "value": "[\"/foo\","
+          },
+          {
+            "span": {
+              "start": 183,
+              "end": 190
+            },
+            "value": "\"/bar\"]"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "ONBUILD",
+      "onbuild": {
+        "span": {
+          "start": 191,
+          "end": 198
+        }
+      },
+      "instruction": {
+        "kind": "ENV",
+        "env": {
+          "span": {
+            "start": 199,
+            "end": 202
+          }
+        },
+        "arguments": {
+          "span": {
+            "start": 203,
+            "end": 214
+          },
+          "value": "--unset FOO"
+        }
+      }
+    }
+  ]
+}

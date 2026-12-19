@@ -23,6 +23,15 @@ updates:
     commit-message:
       prefix: 'ci'
     labels: []
+  - package-ecosystem: docker
+    directory: /tools/.tidy
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: 'tools'
+    labels: []
   - package-ecosystem: gitsubmodule # zizmor: ignore[dependabot-cooldown] # only used in tests
     directory: /
     schedule:

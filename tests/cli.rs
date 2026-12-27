@@ -5,7 +5,7 @@
 
 use std::{ffi::OsStr, path::Path, process::Command};
 
-use test_helper::cli::{ChildExt as _, CommandExt as _};
+use test_helper::cli::CommandTestExt as _;
 
 fn parse_dockerfile<O: AsRef<OsStr>>(args: impl AsRef<[O]>) -> Command {
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_parse-dockerfile"));
@@ -22,16 +22,13 @@ fn failure() {
 
     parse_dockerfile(["a", "b"]).assert_failure().stderr_contains(r#"unexpected argument "b""#);
 
-    parse_dockerfile(["-"]).spawn_with_stdin("\n").assert_failure().stderr_contains(
+    parse_dockerfile(["-"]).assert_failure_with_input("\n").stderr_contains(
         "error: expected at least one FROM instruction in dockerfile (standard input)",
     );
 
-    parse_dockerfile(["-"])
-        .spawn_with_stdin([b'f', b'o', 0x80, b'o'])
-        .assert_failure()
-        .stderr_contains(
-            "error: failed to read from standard input: stream did not contain valid UTF-8",
-        );
+    parse_dockerfile(["-"]).assert_failure_with_input([b'f', b'o', 0x80, b'o']).stderr_contains(
+        "error: failed to read from standard input: stream did not contain valid UTF-8",
+    );
 }
 
 #[test]

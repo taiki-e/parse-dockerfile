@@ -7,6 +7,13 @@ Run with libFuzzer:
 cargo fuzz run --release --features libfuzzer parse
 ```
 
+Run with LibAFL:
+TODO: src/sanitizer_interfaces.h:1:10: fatal error: 'sanitizer/allocator_interface.h' file not found
+
+```sh
+cargo fuzz run --release --features libafl parse
+```
+
 Run with AFL++:
 
 ```sh
@@ -39,20 +46,30 @@ cargo llvm-cov report --release --open
 ```
 */
 
-#![cfg_attr(feature = "libfuzzer", no_main)]
+#![cfg_attr(any(feature = "libfuzzer", feature = "libafl"), no_main)]
+
+#[cfg(feature = "libafl")]
+extern crate libafl_libfuzzer as libfuzzer_sys;
+
+#[cfg(any(
+    not(any(feature = "libfuzzer", feature = "libafl", feature = "afl", feature = "honggfuzz")),
+    all(feature = "libfuzzer", feature = "libafl"),
+    all(feature = "libfuzzer", feature = "afl"),
+    all(feature = "libfuzzer", feature = "honggfuzz"),
+    all(feature = "libafl", feature = "afl"),
+    all(feature = "libafl", feature = "honggfuzz"),
+    all(feature = "afl", feature = "honggfuzz"),
+))]
+compile_error!(
+    "exactly one of 'libfuzzer' or 'libafl' or 'afl' or 'honggfuzz' feature must be enabled"
+);
 
 use parse_dockerfile::parse;
 
-#[cfg(any(
-    not(any(feature = "libfuzzer", feature = "afl", feature = "honggfuzz")),
-    all(feature = "libfuzzer", feature = "afl"),
-    all(feature = "libfuzzer", feature = "honggfuzz"),
-    all(feature = "afl", feature = "honggfuzz"),
-))]
-compile_error!("exactly one of 'libfuzzer' or 'afl' or 'honggfuzz' feature must be enabled");
-
-#[cfg(feature = "libfuzzer")]
-libfuzzer_sys::fuzz_target!(|bytes| run(bytes));
+// #[cfg(feature = "libfuzzer")]
+// libfuzzer_sys::fuzz_target!(|bytes| run(bytes));
+#[cfg(feature = "libafl")]
+libafl_libfuzzer::fuzz_target!(|bytes| run(bytes));
 #[cfg(feature = "afl")]
 fn main() {
     afl::fuzz!(|bytes| run(bytes));

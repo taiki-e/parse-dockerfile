@@ -2,7 +2,6 @@ addtl
 archutil
 archvariant
 binstall
-buildah
 buildkit
 consuldock
 containeranddockerfile
